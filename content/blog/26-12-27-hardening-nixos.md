@@ -268,13 +268,4 @@ iptables -w -A OUTPUT -j REJECT
 
 I mirror the rules for IPv6 where available. The detail I'd be most likely to forget is DNS. If the apps ask the host to look things up, the host can send those requests outside the tunnel. So the apps use public resolvers reached through the same tunnel.
 
-## Updating the firmware on my graphics card
-
-ASUS supply the firmware for my graphics card as a Windows executable. I've got a script which checks the SHA-256 of the downloaded zip file and extracts just the ROM I want from the .exe without running it. It then asks [fwupd](https://search.nixos.org/options?query=services.fwupd.enable) about the card:
-
-```python
-if not {"updatable", "signed-payload"} <= set(device.get("Flags", [])):
-    raise ValueError("fwupd does not expose a signed firmware update path for this card")
-```
-
-If I run `r9700-vbios-update` it'll tell me which version I've got and which version I've downloaded. To flash the card I have to run it again with `--apply` and type in the build number, at which point it checks again that it's still looking at the same card with the same firmware on it.
+I hope you find some of these tweaks useful in your own NixOS config. Locking down my machine to this degree would feel really nervewracking with other distros, but with NixOS when I mess up (which I do, often), I just restart and roll back to a working generation. Godspeed!
